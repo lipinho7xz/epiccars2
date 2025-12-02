@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EpicCars — Garagem</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>EpicCars</h1>
+    <nav>
+        <a href="/cars/create">Adicionar Carro</a>
+        <a href="/logout">Sair</a>
+    </nav>
+</header>
+
+<main class="cars-container">
+    <div class="car-card" th:each="car : ${cars}">
+        <img th:src="@{${car.imagemUrl}}" th:alt="${car.modelo}">
+        <h2 th:text="${car.marca} + ' ' + ${car.modelo}"></h2>
+        <p th:text="${car.tipo} + ' | ' + ${car.ano}"></p>
+        <a th:href="@{/cars/{id}(id=${car.id})}">Ver Detalhes</a>
+    </div>
+</main>
+</body>
+</html>

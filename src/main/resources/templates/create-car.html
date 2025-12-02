@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar Carro — EpicCars</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>EpicCars</h1>
+    <nav>
+        <a href="/cars" class="btn">Voltar</a>
+        <a href="/logout" class="btn">Sair</a>
+    </nav>
+</header>
+
+<main class="form-container">
+    <h2>Adicionar Novo Carro</h2>
+    <form th:action="@{/cars/create}" th:object="${car}" method="post" class="car-form">
+        <div class="form-row">
+            <input type="text" th:field="*{marca}" placeholder="Marca" required>
+            <input type="text" th:field="*{modelo}" placeholder="Modelo" required>
+        </div>
+        <div class="form-row">
+            <input type="number" th:field="*{ano}" placeholder="Ano" required>
+            <input type="text" th:field="*{cor}" placeholder="Cor">
+        </div>
+        <div class="form-row">
+            <input type="number" th:field="*{preco}" placeholder="Preço">
+            <input type="text" th:field="*{tipo}" placeholder="Tipo">
+        </div>
+        <div class="form-row">
+            <input type="text" th:field="*{motor}" placeholder="Motor">
+            <input type="number" th:field="*{potencia}" placeholder="Potência (cv)">
+        </div>
+        <div class="form-row">
+            <input type="number" step="0.1" th:field="*{aceleracao}" placeholder="0-100 km/h (s)">
+            <input type="text" th:field="*{imagemUrl}" placeholder="URL da Imagem">
+        </div>
+        <div class="form-row full-width">
+            <textarea th:field="*{descricao}" placeholder="Descrição"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Adicionar Carro</button>
+    </form>
+</main>
+</body>
+</html>

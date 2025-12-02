@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Carro — EpicCars</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>EpicCars</h1>
+    <nav>
+        <a href="/cars" class="btn">Voltar</a>
+        <a href="/logout" class="btn">Sair</a>
+    </nav>
+</header>
+
+<main class="details-container">
+    <div class="car-details-card">
+        <img th:src="@{${car.imagemUrl}}" th:alt="${car.modelo}">
+        <h2 th:text="${car.marca} + ' ' + ${car.modelo}"></h2>
+        <ul class="car-info">
+            <li><strong>Ano:</strong> <span th:text="${car.ano}"></span></li>
+            <li><strong>Cor:</strong> <span th:text="${car.cor}"></span></li>
+            <li><strong>Preço:</strong> R$ <span th:text="${car.preco}"></span></li>
+            <li><strong>Tipo:</strong> <span th:text="${car.tipo}"></span></li>
+            <li><strong>Motor:</strong> <span th:text="${car.motor}"></span></li>
+            <li><strong>Potência:</strong> <span th:text="${car.potencia}"></span> cv</li>
+            <li><strong>0-100 km/h:</strong> <span th:text="${car.aceleracao}"></span> s</li>
+        </ul>
+        <p class="car-description" th:text="${car.descricao}"></p>
+    </div>
+</main>
+</body>
+</html>
